@@ -40,6 +40,16 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'conductores' => [
+            'driver' => 'session',
+            'provider' => 'conductores',
+        ],
+
+        'personales' => [
+            'driver' => 'session',
+            'provider' => 'personales',
+        ],
     ],
 
     /*
@@ -62,13 +72,19 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
+            'model' => App\Models\AdministradorModel::class,
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'conductores' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\ConductorModel::class,
+        ],
+
+        'personales' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\PersonalModel::class,
+        ],
+
     ],
 
     /*

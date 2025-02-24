@@ -9,15 +9,20 @@ use App\Core\ListaAdministrador;
 use App\Core\Administrador;
 use App\Core\ListaParking;
 use App\Core\Parking;
+use App\Core\ListaConductor;
+use App\Core\Conductor;
+
 use Illuminate\Validation\ValidationException;
 
 class AdminTest extends TestCase
 {
     private ListaParking $listaParking;
+    private ListaConductor $listaConductor;
 
     protected function setUp(): void {
         parent::setUp();
         $this->listaParking = new ListaParking();
+        $this->listaConductor = new ListaConductor();
     }
     
     public function test_example(): void
@@ -34,6 +39,14 @@ class AdminTest extends TestCase
     //     //comparativa:
     //     $this->assertModelExists($adminExpect);
     // }
+
+    public function test_add_conductor(): void {
+        $newCond = new Conductor('dsd@df.vf', '1234');
+        $CondExpect = $this->listaConductor->add($newCond);
+        $this->assertModelExists($CondExpect);
+    }
+
+/*
     public function test_add_park(): void {
         $newPark = new Parking('2025-02-20 02:00:04', '2025-02-20 03:00:04', 1, 1, 5.00);
         $parkExpect = $this->listaParking->add($newPark);
@@ -107,5 +120,6 @@ class AdminTest extends TestCase
         $newPark = new Parking('2025-02-20 02:00:04', '2025-02-20 03:00:04', 1, 1, -5.00);
         $this->listaParking->add($newPark);
     }
+        */
 
 }

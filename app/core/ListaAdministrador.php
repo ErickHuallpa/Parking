@@ -3,17 +3,29 @@ namespace App\Core;
 use App\Core\Administrador;
 use App\Core\Services\AdministradorService;
 class ListaAdministrador{
-    private Array $listaAdmins;
-    private AdministradorService $service;
-    public function __construct() {
-        $this->service = new AdministradorService();
+    public function add(Administrador $administrador){
+        $service = new AdministradorService();
+        return $service->add($administrador);
     }
-    public function add(Administrador $admin){
-        return $this->service->add($admin);
-    }
+    
     public function list(){
-        return $this->service->getAdmins();
+        $service = new AdministradorService();
+        return $service->getAdmins();
     }
-    public function edit(){}
+    
+    public function edit(Administrador $administrador, $id){
+        $service = new AdministradorService();
+        return $service->edit($administrador, $id);
+    }
+    
+    public function delete($id){
+        $service = new AdministradorService();
+        return $service->delete($id);
+    }
+    
+    public function search($term){
+        $service = new AdministradorService();
+        return $service->search($term);
+    }
 
 }

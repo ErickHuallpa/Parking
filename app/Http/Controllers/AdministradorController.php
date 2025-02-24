@@ -13,7 +13,6 @@ class AdministradorController extends Controller
     }
     public function index(){
         $admins = $this->admins->list();
-        dd($admins,$admins[0]->ConvertToAdministrador());
-        //return view('admin.administrador.index',compact('admins'));
+        return view('administradores.index');
     }
 }

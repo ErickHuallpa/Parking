@@ -41,7 +41,7 @@ class AuthController extends Controller
             return redirect()->route('home')->with('success', 'Bienvenido Conductor');
         } elseif ($personal) {
             Auth::guard('personales')->login($personal);
-            return redirect()->route('home')->with('success', 'Bienvenido Personal');
+            return redirect()->route('parkings.index');
         }else {
             return back()->withErrors(['error' => 'Credenciales incorrectas']);
         }

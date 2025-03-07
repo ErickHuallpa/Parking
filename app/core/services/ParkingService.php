@@ -7,15 +7,15 @@ use App\Core\Services\ParkingValidator;
 class ParkingService{
     
     public function add(Parking $parking) {
-        ParkingValidator::validate($parking); // Validar antes de insertar
+        ParkingValidator::validate($parking);
         return ParkingModel::create($parking->toArray());
     }
 
-    public function getParks() {
+    public function getParkings() {
         return ParkingModel::get();
     }
 
-    public function findById($id) {
+    public function findID($id) {
         return ParkingModel::find($id);
     }
 
